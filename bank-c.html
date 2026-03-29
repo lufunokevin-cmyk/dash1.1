@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank C Profile</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/data.js"></script><script src="assets/js/common.js"></script></head><body data-page="profiles"><div id="site-nav"></div>
+<main class="container">
+<section class="section" style="padding-top:34px"><div class="profile-head"><div><div class="badge">Gauteng benchmark scenario</div><h1 class="section-title" style="margin-top:12px">Bank C Profile</h1><p class="section-intro">Bank C represents the strongest overall savings opportunity in the benchmark group. It has the highest baseline utility spend and the largest projected combined savings, making it the most attractive candidate for a more ambitious integrated efficiency and automation programme.</p></div><div class="button-row"><a class="button secondary" href="profiles.html">Back to Profiles</a><a class="button secondary" href="benchmark.html">Back to Benchmark</a></div></div></section>
+<section class="section"><div class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Energy Cost Before</div><div class="kpi-value">20.1m</div></div>
+<div class="kpi"><div class="kpi-label">Energy Cost After</div><div class="kpi-value">15.8m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost Before</div><div class="kpi-value">2.7m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost After</div><div class="kpi-value">2.0m</div></div>
+<div class="kpi"><div class="kpi-label">Total Annual Savings</div><div class="kpi-value">5.0m</div></div>
+<div class="kpi"><div class="kpi-label">Estimated CAPEX</div><div class="kpi-value">10.8m</div></div>
+<div class="kpi"><div class="kpi-label">Simple Payback</div><div class="kpi-value">2.2 years</div></div>
+<div class="kpi"><div class="kpi-label">ESG Before / After</div><div class="kpi-value">57 → 72</div></div>
+</div></section>
+<section class="section grid grid-2">
+<div class="panel"><h2>Baseline Performance</h2><p>Bank C’s baseline condition reflects the largest utility burden among the benchmark entities. This suggests both higher operational demand and greater exposure to inefficiency where building systems are not optimally controlled or monitored.</p><ul class="clean"><li>Energy reduction potential: 21.4%</li><li>Water reduction potential: 25.9%</li><li>Top value lever: HVAC Optimisation</li><li>Commercial context: Gauteng office-based benchmark scenario</li></ul></div>
+<div class="panel"><h2>Post-Initiative Performance</h2><p>The future state scenario shows strong benefit from integrated intervention. Bank C’s projected improvements are the largest in the group, with substantial cost reduction and the strongest overall ESG uplift.</p><p>The future-state simulation indicates lower utility cost exposure, better visibility of performance, improved operating discipline, and a stronger ESG position supported by measurable improvement.</p></div>
+</section>
+<section class="section grid grid-2">
+<div class="chart-wrap"><h2 class="section-title" style="margin:0 0 12px">Utility Cost Movement</h2><div class="chart-legend"><span class="legend-pill"><span class="legend-swatch" style="background:#9fb4c9"></span>Before</span><span class="legend-pill"><span class="legend-swatch" style="background:#12345a"></span>After</span></div><div id="utilityChart"></div></div>
+<div class="panel"><h2>Initiative Mix</h2><div id="initiativeMix"></div></div>
+</section>
+<section class="section grid grid-2">
+<div class="panel"><h2>ESG Scorecard</h2><div class="profile-metrics" id="esgPills"></div></div>
+<div class="panel"><h2>Investment and Payback</h2><p>Bank C requires an estimated capital commitment of 10.8m and delivers annual savings of 5.0m, resulting in a simple payback of approximately 2.2 years.</p><h3>Key Takeaways</h3><ul class="clean"><li>Bank C offers the greatest total value opportunity.</li><li>Larger baseline cost exposure makes intervention more compelling.</li><li>Integrated automation and monitoring are especially important here.</li><li>This entity is the most strategic candidate for a full programme approach.</li></ul><h3>Forward Opportunity</h3><p>Bank C’s future opportunity extends beyond initial savings. With a larger operational footprint, there is additional potential for advanced analytics, portfolio level control strategies, and continuous optimisation over time.</p></div>
+</section>
+<section class="section"><div class="button-row"><a class="button secondary" href="bank-b.html">Previous Profile</a><a class="button" href="bank-d.html">Next Profile</a><a class="button secondary" href="profiles.html">All Profiles</a></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=DATA.banks.find(x=>x.id==='c');
+ qs('#utilityChart').innerHTML=buildBarsSVG({labels:['Energy','Water'],series:[{name:'Before',values:[b.energy_before,b.water_before]},{name:'After',values:[b.energy_after,b.water_after]}],colors:['#9fb4c9','#12345a'],moneyAxis:true,height:320});
+ qs('#initiativeMix').innerHTML=buildHorizontalBarsSVG({pairs:Object.entries(b.initiatives).map(([label,value])=>({label,value})),color:'#2a7b5f',moneyAxis:true,height:320});
+ qs('#esgPills').innerHTML=[buildStackedPill('Environmental', b.e_before, b.e_after),buildStackedPill('Social', b.s_before, b.s_after),buildStackedPill('Governance', b.g_before, b.g_after),buildStackedPill('Overall ESG', b.esg_before, b.esg_after)].join('');
+});
+</script><div id="site-footer"></div></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank B Profile</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/data.js"></script><script src="assets/js/common.js"></script></head><body data-page="profiles"><div id="site-nav"></div>
+<main class="container">
+<section class="section" style="padding-top:34px"><div class="profile-head"><div><div class="badge">Gauteng benchmark scenario</div><h1 class="section-title" style="margin-top:12px">Bank B Profile</h1><p class="section-intro">Bank B represents a moderately sized Gauteng banking office environment with a solid opportunity for cost reduction through better building controls, tighter energy scheduling, and improved visibility of water performance.</p></div><div class="button-row"><a class="button secondary" href="profiles.html">Back to Profiles</a><a class="button secondary" href="benchmark.html">Back to Benchmark</a></div></div></section>
+<section class="section"><div class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Energy Cost Before</div><div class="kpi-value">16.9m</div></div>
+<div class="kpi"><div class="kpi-label">Energy Cost After</div><div class="kpi-value">13.9m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost Before</div><div class="kpi-value">2.2m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost After</div><div class="kpi-value">1.7m</div></div>
+<div class="kpi"><div class="kpi-label">Total Annual Savings</div><div class="kpi-value">3.5m</div></div>
+<div class="kpi"><div class="kpi-label">Estimated CAPEX</div><div class="kpi-value">8.0m</div></div>
+<div class="kpi"><div class="kpi-label">Simple Payback</div><div class="kpi-value">2.3 years</div></div>
+<div class="kpi"><div class="kpi-label">ESG Before / After</div><div class="kpi-value">59 → 70</div></div>
+</div></section>
+<section class="section grid grid-2">
+<div class="panel"><h2>Baseline Performance</h2><p>Bank B’s baseline condition reflects moderate energy intensity with room for improved coordination between building use patterns and control settings. Energy waste is less pronounced than in some peers, but there remains clear opportunity to strengthen occupancy alignment, automate control logic, and improve exception visibility.</p><ul class="clean"><li>Energy reduction potential: 17.8%</li><li>Water reduction potential: 22.7%</li><li>Top value lever: HVAC Optimisation</li><li>Commercial context: Gauteng office-based benchmark scenario</li></ul></div>
+<div class="panel"><h2>Post-Initiative Performance</h2><p>The future state scenario shows that Bank B can deliver meaningful savings through a practical package of measures, with the largest benefit coming from better control discipline rather than extensive infrastructure change alone.</p><p>The future-state simulation indicates lower utility cost exposure, better visibility of performance, improved operating discipline, and a stronger ESG position supported by measurable improvement.</p></div>
+</section>
+<section class="section grid grid-2">
+<div class="chart-wrap"><h2 class="section-title" style="margin:0 0 12px">Utility Cost Movement</h2><div class="chart-legend"><span class="legend-pill"><span class="legend-swatch" style="background:#9fb4c9"></span>Before</span><span class="legend-pill"><span class="legend-swatch" style="background:#12345a"></span>After</span></div><div id="utilityChart"></div></div>
+<div class="panel"><h2>Initiative Mix</h2><div id="initiativeMix"></div></div>
+</section>
+<section class="section grid grid-2">
+<div class="panel"><h2>ESG Scorecard</h2><div class="profile-metrics" id="esgPills"></div></div>
+<div class="panel"><h2>Investment and Payback</h2><p>Bank B requires an estimated capital commitment of 8.0m and delivers annual savings of 3.5m, resulting in a simple payback of approximately 2.3 years.</p><h3>Key Takeaways</h3><ul class="clean"><li>Bank B supports a phased and pragmatic efficiency strategy.</li><li>Control and scheduling improvements are highly relevant.</li><li>Automation adds value by converting visibility into action.</li><li>The opportunity is material without requiring the highest CAPEX profile.</li></ul><h3>Forward Opportunity</h3><p>The strongest next opportunity for Bank B would be deeper integration of control systems and more sophisticated analytics to strengthen continuous improvement after the initial gains are achieved.</p></div>
+</section>
+<section class="section"><div class="button-row"><a class="button secondary" href="bank-a.html">Previous Profile</a><a class="button" href="bank-c.html">Next Profile</a><a class="button secondary" href="profiles.html">All Profiles</a></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=DATA.banks.find(x=>x.id==='b');
+ qs('#utilityChart').innerHTML=buildBarsSVG({labels:['Energy','Water'],series:[{name:'Before',values:[b.energy_before,b.water_before]},{name:'After',values:[b.energy_after,b.water_after]}],colors:['#9fb4c9','#12345a'],moneyAxis:true,height:320});
+ qs('#initiativeMix').innerHTML=buildHorizontalBarsSVG({pairs:Object.entries(b.initiatives).map(([label,value])=>({label,value})),color:'#2a7b5f',moneyAxis:true,height:320});
+ qs('#esgPills').innerHTML=[buildStackedPill('Environmental', b.e_before, b.e_after),buildStackedPill('Social', b.s_before, b.s_after),buildStackedPill('Governance', b.g_before, b.g_after),buildStackedPill('Overall ESG', b.esg_before, b.esg_after)].join('');
+});
+</script><div id="site-footer"></div></body></html>

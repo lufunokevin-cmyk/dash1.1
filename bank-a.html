@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank A Profile</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/data.js"></script><script src="assets/js/common.js"></script></head><body data-page="profiles"><div id="site-nav"></div>
+<main class="container">
+<section class="section" style="padding-top:34px"><div class="profile-head"><div><div class="badge">Gauteng benchmark scenario</div><h1 class="section-title" style="margin-top:12px">Bank A Profile</h1><p class="section-intro">Bank A represents a large Gauteng based commercial banking office environment with a relatively high utility cost base, moderate ESG baseline maturity, and strong opportunity for improvement through integrated building optimisation and water efficiency measures.</p></div><div class="button-row"><a class="button secondary" href="profiles.html">Back to Profiles</a><a class="button secondary" href="benchmark.html">Back to Benchmark</a></div></div></section>
+<section class="section"><div class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Energy Cost Before</div><div class="kpi-value">18.4m</div></div>
+<div class="kpi"><div class="kpi-label">Energy Cost After</div><div class="kpi-value">14.7m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost Before</div><div class="kpi-value">2.4m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost After</div><div class="kpi-value">1.8m</div></div>
+<div class="kpi"><div class="kpi-label">Total Annual Savings</div><div class="kpi-value">4.3m</div></div>
+<div class="kpi"><div class="kpi-label">Estimated CAPEX</div><div class="kpi-value">9.5m</div></div>
+<div class="kpi"><div class="kpi-label">Simple Payback</div><div class="kpi-value">2.2 years</div></div>
+<div class="kpi"><div class="kpi-label">ESG Before / After</div><div class="kpi-value">58 → 71</div></div>
+</div></section>
+<section class="section grid grid-2">
+<div class="panel"><h2>Baseline Performance</h2><p>In the baseline condition, Bank A reflects an office environment where utility consumption is visible in aggregate, but not always sufficiently granular to identify the most significant loss points in real time. HVAC demand is one of the largest contributors to electricity spend, while water performance shows opportunity for stronger control and reuse.</p><ul class="clean"><li>Energy reduction potential: 20.1%</li><li>Water reduction potential: 25.0%</li><li>Top value lever: HVAC Optimisation</li><li>Commercial context: Gauteng office-based benchmark scenario</li></ul></div>
+<div class="panel"><h2>Post-Initiative Performance</h2><p>Following the simulated implementation of selected efficiency initiatives, Bank A shows a meaningful reduction in total utility spend and a stronger overall ESG position. The biggest gains are associated with improved control of HVAC operations, reduction of unnecessary usage outside core hours, and better visibility of water performance.</p><p>The future-state simulation indicates lower utility cost exposure, better visibility of performance, improved operating discipline, and a stronger ESG position supported by measurable improvement.</p></div>
+</section>
+<section class="section grid grid-2">
+<div class="chart-wrap"><h2 class="section-title" style="margin:0 0 12px">Utility Cost Movement</h2><div class="chart-legend"><span class="legend-pill"><span class="legend-swatch" style="background:#9fb4c9"></span>Before</span><span class="legend-pill"><span class="legend-swatch" style="background:#12345a"></span>After</span></div><div id="utilityChart"></div></div>
+<div class="panel"><h2>Initiative Mix</h2><div id="initiativeMix"></div></div>
+</section>
+<section class="section grid grid-2">
+<div class="panel"><h2>ESG Scorecard</h2><div class="profile-metrics" id="esgPills"></div></div>
+<div class="panel"><h2>Investment and Payback</h2><p>Bank A requires an estimated capital commitment of 9.5m and delivers annual savings of 4.3m, resulting in a simple payback of approximately 2.2 years.</p><h3>Key Takeaways</h3><ul class="clean"><li>Bank A has a high enough utility base to justify targeted intervention.</li><li>HVAC optimisation is the dominant value lever.</li><li>Water related measures contribute materially to total savings.</li><li>ESG performance strengthens meaningfully where reporting visibility improves.</li></ul><h3>Forward Opportunity</h3><p>The next level of improvement for Bank A would likely come from deeper control optimisation, stronger live monitoring, and continued use of performance analytics to identify recurring inefficiencies over time.</p></div>
+</section>
+<section class="section"><div class="button-row"><a class="button" href="bank-b.html">Next Profile</a><a class="button secondary" href="profiles.html">All Profiles</a></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=DATA.banks.find(x=>x.id==='a');
+ qs('#utilityChart').innerHTML=buildBarsSVG({labels:['Energy','Water'],series:[{name:'Before',values:[b.energy_before,b.water_before]},{name:'After',values:[b.energy_after,b.water_after]}],colors:['#9fb4c9','#12345a'],moneyAxis:true,height:320});
+ qs('#initiativeMix').innerHTML=buildHorizontalBarsSVG({pairs:Object.entries(b.initiatives).map(([label,value])=>({label,value})),color:'#2a7b5f',moneyAxis:true,height:320});
+ qs('#esgPills').innerHTML=[buildStackedPill('Environmental', b.e_before, b.e_after),buildStackedPill('Social', b.s_before, b.s_after),buildStackedPill('Governance', b.g_before, b.g_after),buildStackedPill('Overall ESG', b.esg_before, b.esg_after)].join('');
+});
+</script><div id="site-footer"></div></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank D Profile</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/data.js"></script><script src="assets/js/common.js"></script></head><body data-page="profiles"><div id="site-nav"></div>
+<main class="container">
+<section class="section" style="padding-top:34px"><div class="profile-head"><div><div class="badge">Gauteng benchmark scenario</div><h1 class="section-title" style="margin-top:12px">Bank D Profile</h1><p class="section-intro">Bank D represents the most conservative efficiency case in the group, with the lowest total projected savings and the lowest capital requirement. Even in a more modest savings environment, a targeted programme can still deliver a viable return and meaningful performance improvement.</p></div><div class="button-row"><a class="button secondary" href="profiles.html">Back to Profiles</a><a class="button secondary" href="benchmark.html">Back to Benchmark</a></div></div></section>
+<section class="section"><div class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Energy Cost Before</div><div class="kpi-value">15.3m</div></div>
+<div class="kpi"><div class="kpi-label">Energy Cost After</div><div class="kpi-value">12.9m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost Before</div><div class="kpi-value">1.9m</div></div>
+<div class="kpi"><div class="kpi-label">Water Cost After</div><div class="kpi-value">1.5m</div></div>
+<div class="kpi"><div class="kpi-label">Total Annual Savings</div><div class="kpi-value">2.8m</div></div>
+<div class="kpi"><div class="kpi-label">Estimated CAPEX</div><div class="kpi-value">6.9m</div></div>
+<div class="kpi"><div class="kpi-label">Simple Payback</div><div class="kpi-value">2.5 years</div></div>
+<div class="kpi"><div class="kpi-label">ESG Before / After</div><div class="kpi-value">61 → 69</div></div>
+</div></section>
+<section class="section grid grid-2">
+<div class="panel"><h2>Baseline Performance</h2><p>Bank D begins from a relatively stronger position than some peers, which partly explains the smaller total savings opportunity. While inefficiencies remain present, the entity appears to have a somewhat more controlled baseline and a slightly narrower improvement gap.</p><ul class="clean"><li>Energy reduction potential: 15.7%</li><li>Water reduction potential: 21.1%</li><li>Top value lever: HVAC Optimisation</li><li>Commercial context: Gauteng office-based benchmark scenario</li></ul></div>
+<div class="panel"><h2>Post-Initiative Performance</h2><p>The future state shows steady and credible gains rather than dramatic transformation. Bank D benefits from a focused mix of control refinement, monitoring visibility, and selected water measures.</p><p>The future-state simulation indicates lower utility cost exposure, better visibility of performance, improved operating discipline, and a stronger ESG position supported by measurable improvement.</p></div>
+</section>
+<section class="section grid grid-2">
+<div class="chart-wrap"><h2 class="section-title" style="margin:0 0 12px">Utility Cost Movement</h2><div class="chart-legend"><span class="legend-pill"><span class="legend-swatch" style="background:#9fb4c9"></span>Before</span><span class="legend-pill"><span class="legend-swatch" style="background:#12345a"></span>After</span></div><div id="utilityChart"></div></div>
+<div class="panel"><h2>Initiative Mix</h2><div id="initiativeMix"></div></div>
+</section>
+<section class="section grid grid-2">
+<div class="panel"><h2>ESG Scorecard</h2><div class="profile-metrics" id="esgPills"></div></div>
+<div class="panel"><h2>Investment and Payback</h2><p>Bank D requires an estimated capital commitment of 6.9m and delivers annual savings of 2.8m, resulting in a simple payback of approximately 2.5 years.</p><h3>Key Takeaways</h3><ul class="clean"><li>Bank D is a lower risk, moderate return profile.</li><li>Smaller savings do not remove the case for action.</li><li>Targeted measures still create meaningful value.</li><li>This is a good candidate for phased or selective intervention.</li></ul><h3>Forward Opportunity</h3><p>For Bank D, the next opportunity lies in building on a relatively sound base through continuous optimisation and selective scaling of successful interventions.</p></div>
+</section>
+<section class="section"><div class="button-row"><a class="button secondary" href="bank-c.html">Previous Profile</a><a class="button" href="bank-e.html">Next Profile</a><a class="button secondary" href="profiles.html">All Profiles</a></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=DATA.banks.find(x=>x.id==='d');
+ qs('#utilityChart').innerHTML=buildBarsSVG({labels:['Energy','Water'],series:[{name:'Before',values:[b.energy_before,b.water_before]},{name:'After',values:[b.energy_after,b.water_after]}],colors:['#9fb4c9','#12345a'],moneyAxis:true,height:320});
+ qs('#initiativeMix').innerHTML=buildHorizontalBarsSVG({pairs:Object.entries(b.initiatives).map(([label,value])=>({label,value})),color:'#2a7b5f',moneyAxis:true,height:320});
+ qs('#esgPills').innerHTML=[buildStackedPill('Environmental', b.e_before, b.e_after),buildStackedPill('Social', b.s_before, b.s_after),buildStackedPill('Governance', b.g_before, b.g_after),buildStackedPill('Overall ESG', b.esg_before, b.esg_after)].join('');
+});
+</script><div id="site-footer"></div></body></html>
